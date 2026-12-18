@@ -16,17 +16,20 @@ You type "make me a report from the survey for dana, not too long". Claude reads
 
 Missing facts are marked `[OPEN]` instead of invented. Sending, deleting and paying wait for a clear answer.
 
-## Example
+## Before and after
 
-Input:
+Prompt, with a survey file attached: *"make me a report from the survey for dana, not too long, should look nice"*
 
-> make me a report from the survey for dana, not too long, should look nice
+Without the skill, Claude starts right away. It guesses what Dana needs, picks length, structure and format itself and delivers something like:
 
-Claude asks:
+> **Survey Report: Executive Summary**
+> This report provides a comprehensive overview of the survey results, highlighting key findings, trends and recommendations...
+
+With the skill, Claude first asks the one question that decides the result:
 
 > What does Dana need the report for? A decision in a meeting (recommended), information only, sharing outside the company
 
-The rebuilt prompt, shortened:
+Then it shows the rebuilt prompt, shortened here, and only then does the work:
 
 ```
 <goal>
@@ -44,25 +47,15 @@ whether the project continues.
 </assumptions>
 ```
 
-The full version is in [`SKILL.md`](skills/prompt-rebuild/SKILL.md).
+The outputs above are written to illustrate the difference, not copied from one specific run. The full template is in [`SKILL.md`](skills/prompt-rebuild/SKILL.md).
+
+## Installation
+
+**Claude app (web, desktop):** download [prompt-rebuild.zip](https://github.com/CS15801/prompt-rebuild/raw/main/dist/prompt-rebuild.zip) and upload it as a skill in Claude's settings. **Claude Code:** run `git clone --depth 1 https://github.com/CS15801/prompt-rebuild.git && mkdir -p ~/.claude/skills && cp -r prompt-rebuild/skills/prompt-rebuild ~/.claude/skills/`. Then start any request with `/prompt-rebuild`.
 
 ## Languages
 
 The instructions are in English. Questions, prompt and result come in the language you write in. Only the tag names stay English.
-
-## Installation
-
-**Claude Code**
-
-```bash
-git clone https://github.com/CS15801/prompt-rebuild.git
-mkdir -p ~/.claude/skills
-cp -r prompt-rebuild/skills/prompt-rebuild ~/.claude/skills/
-```
-
-**Claude on the web or in the desktop app**
-
-Download the repo as a ZIP and unpack it. Zip the `skills/prompt-rebuild` folder on its own and upload that as a skill in the settings.
 
 ## Usage
 

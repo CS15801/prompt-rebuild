@@ -16,23 +16,46 @@ Du tippst "mach mir aus der umfrage ne auswertung für dana, nicht zu lang". Cla
 
 Fehlende Fakten markiert er mit `[OFFEN]`, statt sie zu erfinden. Senden, Löschen und Bezahlen warten auf eine klare Antwort.
 
-## Sprachen
+## Vorher und nachher
 
-Die Anweisungen sind auf Englisch geschrieben. Fragen, Prompt und Ergebnis kommen in der Sprache, in der du schreibst. Nur die Namen der Tags bleiben Englisch.
+Prompt, mit angehängter Umfragedatei: *"mach mir aus der umfrage ne auswertung für dana, nicht zu lang, soll gut aussehen"*
+
+Ohne den Skill legt Claude sofort los. Er rät, was Dana braucht, wählt Länge, Aufbau und Format selbst und liefert etwa:
+
+> **Auswertung der Umfrage: Management Summary**
+> Dieser Bericht bietet einen umfassenden Überblick über die Ergebnisse der Umfrage und beleuchtet zentrale Erkenntnisse, Trends und Handlungsempfehlungen...
+
+Mit dem Skill stellt Claude zuerst die eine Frage, an der das Ergebnis hängt:
+
+> Wofür braucht Dana die Auswertung? Entscheidung im Meeting (empfohlen), nur zur Info, Weitergabe nach außen
+
+Danach zeigt er den umgebauten Prompt, hier gekürzt, und erst dann folgt die Arbeit:
+
+```
+<goal>
+Die Umfrage so auswerten, dass Dana im Meeting entscheiden kann,
+ob das Projekt weiterläuft.
+</goal>
+
+<rules>
+- Kurz halten und ansprechend gestalten.
+- Nichts erfinden, fehlende Angaben mit [OFFEN] markieren.
+</rules>
+
+<assumptions>
+- Word-Datei, höchstens zwei Seiten.
+</assumptions>
+```
+
+Die Ausgaben oben zeigen den Unterschied beispielhaft und stammen nicht aus einem einzelnen Durchlauf. Die vollständige Vorlage steht in der [`SKILL.md`](skills/prompt-rebuild/SKILL.md).
 
 ## Installation
 
-**Claude Code**
+**Claude-App (Web, Desktop):** [prompt-rebuild.zip](https://github.com/CS15801/prompt-rebuild/raw/main/dist/prompt-rebuild.zip) herunterladen und in den Einstellungen von Claude als Skill hochladen. **Claude Code:** `git clone --depth 1 https://github.com/CS15801/prompt-rebuild.git && mkdir -p ~/.claude/skills && cp -r prompt-rebuild/skills/prompt-rebuild ~/.claude/skills/` ausführen. Danach jede Anfrage mit `/prompt-rebuild` beginnen.
 
-```bash
-git clone https://github.com/CS15801/prompt-rebuild.git
-mkdir -p ~/.claude/skills
-cp -r prompt-rebuild/skills/prompt-rebuild ~/.claude/skills/
-```
+## Sprachen
 
-**Claude im Web oder in der Desktop-App**
-
-Repo als ZIP herunterladen und entpacken. Den Ordner `skills/prompt-rebuild` einzeln wieder als ZIP packen und in den Einstellungen als Skill hochladen.
+Die Anweisungen sind auf Englisch geschrieben. Fragen, Prompt und Ergebnis kommen in der Sprache, in der du schreibst. Nur die Namen der Tags bleiben Englisch.
 
 ## Verwendung
 
